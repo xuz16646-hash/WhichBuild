@@ -1,0 +1,28 @@
+name: WhichBuild download table
+description: Generate a localized Markdown table for a public GitHub release.
+author: WhichBuild contributors
+branding:
+  icon: package
+  color: blue
+inputs:
+  repository:
+    description: Public owner/repository, defaults to the current project.
+    required: false
+  tag:
+    description: Release tag. Defaults to the triggering release tag or the latest stable release.
+    required: false
+  language:
+    description: Table language (en, zh or ja).
+    default: en
+    required: false
+  file:
+    description: Optional path to a local GitHub release JSON fixture, relative to the workspace.
+    required: false
+outputs:
+  markdown:
+    description: Generated Markdown table, ready to include in release notes.
+  count:
+    description: Number of displayed files.
+runs:
+  using: node24
+  main: action/run.js

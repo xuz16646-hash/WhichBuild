@@ -1,0 +1,85 @@
+{
+  "tag_name": "v1.18.2",
+  "assets": [
+    {
+      "name": "LocalSend-1.18.2-android-arm32v7.apk",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-android-arm32v7.apk"
+    },
+    {
+      "name": "LocalSend-1.18.2-android-arm64v8.apk",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-android-arm64v8.apk"
+    },
+    {
+      "name": "LocalSend-1.18.2-android-google-play.apk",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-android-google-play.apk"
+    },
+    {
+      "name": "LocalSend-1.18.2-android-x64.apk",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-android-x64.apk"
+    },
+    {
+      "name": "LocalSend-1.18.2-linux-arm-64.deb",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-arm-64.deb"
+    },
+    {
+      "name": "LocalSend-1.18.2-linux-arm-64.tar.gz",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-arm-64.tar.gz"
+    },
+    {
+      "name": "LocalSend-1.18.2-linux-x86-64.AppImage",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-x86-64.AppImage"
+    },
+    {
+      "name": "LocalSend-1.18.2-linux-x86-64.deb",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-x86-64.deb"
+    },
+    {
+      "name": "LocalSend-1.18.2-linux-x86-64.tar.gz",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-linux-x86-64.tar.gz"
+    },
+    {
+      "name": "LocalSend-1.18.2-windows-arm-64.zip",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-windows-arm-64.zip"
+    },
+    {
+      "name": "LocalSend-1.18.2-windows-x86-64-unsigned.exe",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-windows-x86-64-unsigned.exe"
+    },
+    {
+      "name": "LocalSend-1.18.2-windows-x86-64.exe",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-windows-x86-64.exe"
+    },
+    {
+      "name": "LocalSend-1.18.2-windows-x86-64.zip",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2-windows-x86-64.zip"
+    },
+    {
+      "name": "LocalSend-1.18.2.dmg",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-1.18.2.dmg"
+    },
+    {
+      "name": "LocalSend-CLI-1.18.2-linux-arm-64.tar.gz",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-linux-arm-64.tar.gz"
+    },
+    {
+      "name": "LocalSend-CLI-1.18.2-linux-x86-64.tar.gz",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-linux-x86-64.tar.gz"
+    },
+    {
+      "name": "LocalSend-CLI-1.18.2-macos-arm-64.tar.gz",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-macos-arm-64.tar.gz"
+    },
+    {
+      "name": "LocalSend-CLI-1.18.2-macos-x86-64.tar.gz",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-macos-x86-64.tar.gz"
+    },
+    {
+      "name": "LocalSend-CLI-1.18.2-windows-arm-64.exe",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-windows-arm-64.exe"
+    },
+    {
+      "name": "LocalSend-CLI-1.18.2-windows-x86-64.exe",
+      "browser_download_url": "https://github.com/localsend/localsend/releases/download/v1.18.2/LocalSend-CLI-1.18.2-windows-x86-64.exe"
+    }
+  ]
+}

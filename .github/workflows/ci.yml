@@ -1,0 +1,32 @@
+name: Build and test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run build
+      - run: npm run package:agent
+      - run: node build/whichbuild/agent/cli.js check --json > /dev/null
+      - name: Exercise WhichBuild with an offline fixture
+        id: sample
+        uses: ./
+        with:
+          repository: localsend/localsend
+          file: tests/fixtures/release.json
+          language: zh
+      - name: Check sample output
+        if: steps.sample.outputs.count != '13'
+        run: exit 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: WhichBuild
+          path: build/

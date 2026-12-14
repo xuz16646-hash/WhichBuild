@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Extension fixture</title>
+<link rel="stylesheet" href="content.css">
+<h2>GitHub-style assets fixture</h2>
+<ul>
+  <li><a href="/example/package/releases/download/v1/Package-x64.exe">Package-x64.exe</a></li>
+  <li><a href="/example/package/releases/download/v1/Package-linux-x64.AppImage">Package-linux-x64.AppImage</a></li>
+  <li><a href="/example/package/releases/download/v1/Package-arm64.dmg">Package-arm64.dmg</a></li>
+  <li><a href="/example/package/releases/download/v1/Package-arm64.dmg.sig">Package-arm64.dmg.sig</a></li>
+</ul>
+<button type="button" id="more">Append installer</button>
+<script src="core.js"></script><script src="content.js"></script>
+<script>
+document.querySelector('#more').onclick=e=>{
+  const item=document.createElement('li')
+  item.innerHTML='<a href="/example/package/releases/download/v1/Package-setup-x64.exe">Package-setup-x64.exe</a>'
+  document.querySelector('ul').appendChild(item)
+  e.target.disabled=true
+}
+</script>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e1efff">
+  <title>WhichBuild · GitHub 下载助手</title>
+  <meta name="description" content="粘贴 GitHub 项目链接，找到适合你设备的安装包。Choose a GitHub release file for your device.">
+  <link rel="icon" href="parcel.svg">
+  <link rel="stylesheet" href="style.css">
+  <script src="core.js" defer></script>
+  <script src="github.js" defer></script>
+  <script src="catalog.js" defer></script>
+  <script src="samples.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="table.js" defer></script>
+  <script src="features.js" defer></script>
+  <script src="ui.js" defer></script>
+  <script src="aidata.js" defer></script>
+  <script src="compat.js" defer></script>
+  <script src="ai.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="./"><img alt="" src="parcel.svg" width="35" height="34">WhichBuild</a>
+    <nav>
+      <button id="help"><i data-icon="book"></i><span data-t="help"></span></button>
+      <div class="locale">
+        <button id="language" aria-expanded="false" aria-controls="locales"><i data-icon="globe"></i><span id="localeName"></span><i data-icon="down"></i></button>
+        <div id="locales" hidden><button lang="zh-CN" data-lang="zh">简体中文</button><button lang="en" data-lang="en">English</button><button lang="ja" data-lang="ja">日本語</button></div>
+      </div>
+      <button id="theme"></button>
+    </nav>
+  </div>
+</header>
+<main>
+ <section id="aiPanel" hidden></section>
+ <section class="hero">
+  <div class="sky" aria-hidden="true">
+   <div class="landscape">
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div>
+    <b class="glint a"></b><b class="glint b"></b><b class="glint c"></b><b class="glint d"></b><b class="glint e"></b><b class="glint f"></b>
+   </div>
+  </div>
+  <div class="hero-content">
+    <img class="delivery" src="delivery.svg" alt="" width="180" height="140">
+    <h1><span data-t="title"></span><em data-t="accent"></em></h1>
+    <p class="subtitle" data-t="subtitle"></p>
+    <form id="lookup">
+      <div class="inputbar">
+        <i data-icon="github"></i>
+        <input id="repo" aria-label="GitHub" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="1200" required>
+        <button id="reset" type="button" hidden><i data-icon="close"></i></button>
+        <button type="submit" class="primary" id="submit"><i data-icon="search"></i><span data-t="find"></span></button>
+      </div>
+    </form>
+    <div class="devicebar">
+      <span data-t="device"></span><button id="device" aria-haspopup="dialog"></button>
+    </div>
+  </div>
+ </section>
+ <div class="container">
+   <div id="live" role="status" class="sr-only"></div>
+   <section id="results" tabindex="-1" hidden></section>
+   <section id="popular">
+     <a id="aiLink" href="#ai"></a>
+     <div class="sectionTitle"><h2><i data-icon="fire"></i><span data-t="popular"></span></h2><div class="quick"><button id="favorites"><i data-icon="star"></i><span data-t="saved"></span><span id="savedCount"></span></button><button id="browse"><i data-icon="grid"></i><span data-t="library"></span><span class="count">120</span></button></div></div>
+     <div class="cards" id="cards"></div>
+   </section>
+ </div>
+</main>
+<footer><span>WhichBuild <small>v0.3.1</small></span><div><button id="manual" data-t="manual"></button><button id="developer" data-t="dev"></button><button id="privacy" data-t="privacy"></button></div></footer>
+<dialog id="modal" aria-labelledby="heading"><div class="modalHead"><h2 id="heading"></h2><button id="close" autofocus><i data-icon="close"></i></button></div><div id="inside"></div></dialog>
+<noscript>Please turn on JavaScript to match release files.</noscript>
+</body>
+</html>
