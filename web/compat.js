@@ -11,7 +11,9 @@
   }
   const inputSchema={type:'object',additionalProperties:false,properties:{
     ...Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,{type:'string',enum:v}])),
-    vramGB:{type:'number',exclusiveMinimum:0,maximum:1024,description:'Dedicated GPU budget in GB, never system RAM.'},
+    output:{type:'string',enum:fields.output,description:'Use srt for direct subtitle export. Convert segments separately.'},
+    repo:{type:'string',enum:fields.repo,description:'One exact repository ID in the bundled AI catalog. Omit for discovery.'},
+    vramGB:{type:'number',exclusiveMinimum:0,maximum:1024,description:'Dedicated GPU budget in decimal GB. Omit for CPU and Metal or unified memory.'},
     measuredOnly:{type:'boolean',description:'Only measured inference or smoke tests. If an OS is selected it must be recorded. No guarantee of device or export support.'}
   }}
   function query(q={}){

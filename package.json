@@ -1,13 +1,14 @@
 {
   "name": "whichbuild",
   "version": "0.3.1",
-  "description": "Pick a GitHub release asset and generate reader-friendly download tables.",
+  "description": "Match GitHub release assets and check local AI compatibility via web, CLI, Agent Skill or MCP. Generate Markdown download tables.",
   "license": "MIT",
   "private": true,
   "engines": { "node": ">=22.15" },
   "scripts": {
     "check": "node agent/cli.js check",
     "package:agent": "node scripts/package-agent.js",
+    "sync:skill": "node scripts/package-agent.js --sync",
     "ai": "node agent/cli.js",
     "mcp": "node agent/mcp.js",
     "start": "node scripts/serve.js",

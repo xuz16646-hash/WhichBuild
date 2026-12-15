@@ -1,8 +1,28 @@
 <p align="center"><img src="web/delivery.svg" width="168" alt="WhichBuild 像素包裹"></p>
 <h1 align="center">WhichBuild · GitHub 上，该下哪个？</h1>
-<p align="center"><a href="README.md">English</a> · <a href="docs/action.md">发布工具</a> · <a href="docs/publish.zh-CN.md">首次发布指南</a></p>
+<p align="center"><a href="README.md">English</a> · <a href="skills/whichbuild/SKILL.md">Agent Skill</a> · <a href="docs/compatibility.md#connect-an-agent">MCP 配置</a> · <a href="docs/action.md">发布工具</a> · <a href="docs/publish.zh-CN.md">首次发布指南</a></p>
 
 把公开 GitHub 项目链接粘进来，选好系统和芯片，WhichBuild 就会把适合的安装包排在前面。看不出芯片型号、出现多个同样匹配的版本，页面会提示你核对。
+
+## 让 AI 调用 WhichBuild
+
+在支持 Agent Skills 的客户端里安装 [whichbuild](skills/whichbuild)，也可以直接[配置 MCP](docs/compatibility.md#connect-an-agent)。Skill 自带运行文件，需要 Node.js 22.15 或更新版本。
+
+```sh
+npx skills add xuz16646-hash/WhichBuild --skill whichbuild
+```
+
+| 你想问什么 | MCP 工具名 | CLI 子命令 |
+| --- | --- | --- |
+| 这个 GitHub Release 里的文件，Windows ARM64 该下哪个？ | `whichbuild_match_release_assets` | `match` |
+| 只有 8 GB 独显，哪些离线字幕工具能直接导出 SRT？ | `whichbuild_search` | `search` |
+
+也可以直接在仓库根目录试用。第一条接收同一发布版本的文件名，第二条查询本地兼容性记录。两条命令都能离线运行。
+
+```sh
+node agent/cli.js match '{"system":"windows","arch":"arm64","files":["App-win-x64.exe","App-win-arm64.zip"]}'
+node agent/cli.js search '{"task":"subtitles","output":"srt","vramGB":8,"measuredOnly":true}'
+```
 
 ## 在自己的电脑上检查
 
@@ -20,11 +40,7 @@ node agent/cli.js check
 
 打开 `web/index.html#ai`，或从首页点「查兼容性」。首版收录字幕、识字、抠图、放大和本地对话 5 类共 8 个项目。每条实测附测试条件，官方估算单独列出。选显存预算只查独显，使用 CPU 时请清除显存条件。
 
-```sh
-node agent/cli.js '{"task":"subtitles","vramGB":8,"output":"srt","measuredOnly":true}'
-```
-
-用 `node agent/mcp.js` 启动本地 MCP 服务。运行 `npm run package:agent` 生成可分发的 Agent 目录。详见[接入示例、证据规则和复测方法](docs/compatibility.md)。
+运行 `node agent/cli.js tools` 查看工具名、参数类型和可选值。详见[安装方式、MCP 调用示例和实测范围](docs/compatibility.md)。
 
 ## 先试一下
 

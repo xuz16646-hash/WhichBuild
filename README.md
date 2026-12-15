@@ -1,21 +1,37 @@
 <p align="center"><img src="web/delivery.svg" width="180" alt="WhichBuild package"></p>
 <h1 align="center">WhichBuild</h1>
-<p align="center">Find a GitHub download for your device. Help your users do the same.</p>
-<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="docs/action.md">GitHub Action</a> · <a href="CONTRIBUTING.md">Contribute a rule</a></p>
+<p align="center">Choose a GitHub release asset for your device or find local AI tools that fit your constraints.</p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> · <a href="skills/whichbuild/SKILL.md">Agent Skill</a> · <a href="docs/compatibility.md#connect-an-agent">MCP setup</a> · <a href="docs/action.md">GitHub Action</a> · <a href="CONTRIBUTING.md">Contribute a rule</a></p>
 
 A single release can include installers, archives, command-line programs, signatures and source code. WhichBuild sorts these files by operating system, processor and package type. It explains ambiguous cases and leaves the final choice to you.
 
+## Agent Skill and MCP
+
+Install the [whichbuild skill](skills/whichbuild) in a client that supports Agent Skills, or [connect the MCP server](docs/compatibility.md#connect-an-agent). The skill includes the runtime. Local commands require Node.js 22.15+.
+
+```sh
+npx skills add xuz16646-hash/WhichBuild --skill whichbuild
+```
+
+| Ask the agent | MCP tool | CLI command |
+| --- | --- | --- |
+| Which file from this GitHub Release is for Windows ARM64? | `whichbuild_match_release_assets` | `match` |
+| Which offline subtitle tools export SRT with an 8 GB VRAM budget? | `whichbuild_search` | `search` |
+
+Try either lookup from the repository root without installing a skill. Supply the filenames from one release. Both commands run offline.
+
+```sh
+node agent/cli.js match '{"system":"windows","arch":"arm64","files":["App-win-x64.exe","App-win-arm64.zip"]}'
+node agent/cli.js search '{"task":"subtitles","output":"srt","vramGB":8,"measuredOnly":true}'
+```
+
 ## Check your own machine
 
-Run `node agent/cli.js check` from the unpacked project on the intended computer. Use `node agent/cli.js check subtitles --json` for an Agent. The command reads local OS, architecture, RAM and optional NVIDIA memory readings. It prints results locally. Only `check ocr --ocr-test` runs a sample recognition with an existing Tesseract installation. See [scope and limitations](docs/compatibility.md#check-the-host-locally).
+Run `node agent/cli.js check subtitles --json` on the intended computer for a local report. A remote agent measures its own runner. The CLI reads OS, architecture, RAM and optional NVIDIA memory readings. Only `check ocr --ocr-test` runs sample recognition with an existing Tesseract installation. See [scope and limitations](docs/compatibility.md#check-the-host-locally).
 
 ## Local AI compatibility
 
 Open the compatibility link on the home page or visit `web/index.html#ai`. Eight projects cover subtitles, OCR, background removal, upscaling and chat. Query the same evidence via CLI or MCP. See [agent setup, measurements and contribution rules](docs/compatibility.md).
-
-```sh
-node agent/cli.js '{"task":"subtitles","vramGB":8,"output":"srt","measuredOnly":true}'
-```
 
 ## Try it
 

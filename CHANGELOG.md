@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Install the standalone `whichbuild` Agent Skill directly from GitHub. The package includes the CLI and MCP stdio server.
+- Rank supplied GitHub Release filenames with `whichbuild_match_release_assets` or `node agent/cli.js match`.
+- Inspect both tools with `node agent/cli.js tools`. Existing `whichbuild_search` and bare JSON queries remain supported. MCP returns structured results alongside JSON text.
+
 ## 0.3.1
 
 - Restrict measured-only results to explicit OS matches when filtering by OS. Keep sources with unknown OS as references.
